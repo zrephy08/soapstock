@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laundry Inventory Management - Orders</title>
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/vendor/datatables/datatables.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Side Navigation -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3 class="site-name">SoapStack</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="customers.html">Customers</a></li>
+                <li><a href="inventory.html">Inventory</a></li>
+                <li class="active"><a href="orders.html">Orders</a></li>
+                <li><a href="items.html">Items</a></li>
+                <li><a href="user.html">Users</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content" id="main-content">
+            <div class="navbar">
+                <button class="collapse-btn" id="collapse-btn">&#9776;</button>
+                <div class="user-profile">
+                    <button class="profile-btn" id="profile-btn">User <span>&#9662;</span></button>
+                    <div class="profile-dropdown" id="profile-dropdown">
+                        <ul>
+                            <li><a href="#" id="logout-btn">Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-revenue">
+                <div class="dashboard-revenue-header">
+                    <h3>Total Revenue</h3>
+                </div>
+                <div class="revenue-cards-container">
+                    <div class="revenue-cards">
+                        <div class="revenue-card">
+                            <h4>Today</h4>
+                            <p id="total-today">$0.00</p>
+                        </div>
+                        <div class="revenue-card">
+                            <h4>This Week</h4>
+                            <p id="total-this-week">$0.00</p>
+                        </div>
+                        <div class="revenue-card">
+                            <h4>This Month</h4>
+                            <p id="total-this-month">$0.00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Table Container -->
+            <div class="orders-table-container">
+                <div class="orders-management-header">
+                    <h2>ORDERS MANAGEMENT</h2>
+                </div>
+                <div class="orders-table-container1">
+                    <button class="btn btn-primary" id="add-order-btn">Add Order</button>
+                    <table id="orders-table" class="display table table-striped table-bordered" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer Name</th>
+                                <th>Order Date</th>
+                                <th>Status</th>
+                                <th>Total Amount</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data will be populated dynamically using AJAX -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Order Modal -->
+    <div class="modal fade" id="addOrderModal" tabindex="-1" role="dialog" aria-labelledby="addOrderModalLabel">
+        <div class="modal-dialog custom-modal-width" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addOrderModalLabel">Add New Order</h5>
+                </div>
+                <div class="modal-body">
+                    <form id="addOrderForm">
+                        <!-- Customer Selection -->
+                        <div class="form-group">
+                            <label for="order-customer-id">Customer</label>
+                            <select class="form-control" id="order-customer-id" name="order-customer-id" required>
+                                <!-- Populate with customers from the database -->
+                            </select>
+                        </div>
+                        
+                        <!-- Order Date -->
+                        <div class="form-group">
+                            <label for="order-date">Order Date</label>
+                            <input type="datetime-local" class="form-control" id="order-date" name="order-date" required>
+                        </div>
+                        
+                        <!-- Order Status -->
+                        <div class="form-group">
+                            <label for="order-status">Status</label>
+                            <select class="form-control" id="order-status" name="order-status" required>
+                                <option value="pending">Pending</option>
+                                <option value="in progress">In Progress</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Total Amount -->
+                        <div class="form-group">
+                            <label for="order-total-amount">Total Amount</label>
+                            <input type="number" class="form-control" id="order-total-amount" name="order-total-amount" readonly>
+                        </div>
+                        
+                        <!-- Laundry Items Section -->
+                        <div class="form-group">
+                            <label for="order-items">Laundry Items</label>
+                            <table class="table" id="order-items-table">
+                                <thead>
+                                    <tr>
+                                        <th>Item Description</th>
+                                        <th>Quantity</th>
+                                        <th>Weight (kg)</th>
+                                        <th>Total Price</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamically added rows -->
+                                </tbody>
+                            </table>
+                            <button type="button" class="btn btn-secondary" id="add-item-row">Add Item</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close" id="close-add-order" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="submit-add-order">Add Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Edit Order Modal -->
+    <div class="modal fade" id="editOrderModal" tabindex="-1" role="dialog" aria-labelledby="editOrderModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editOrderModalLabel">Edit Order</h5>
+                </div>
+                <div class="modal-body">
+                    <form id="editOrderForm">
+                        <input type="hidden" id="edit-order-id">
+                        <div class="form-group">
+                            <label for="edit-order-customer-id">Customer</label>
+                            <select class="form-control" id="edit-order-customer-id" name="edit-order-customer-id" required>
+                                <!-- Populate with customers from the database -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-order-date">Order Date</label>
+                            <input type="datetime-local" class="form-control" id="edit-order-date" name="edit-order-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-order-status">Status</label>
+                            <select class="form-control" id="edit-order-status" name="edit-order-status" required>
+                                <option value="pending">Pending</option>
+                                <option value="in progress">In Progress</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-order-total-amount">Total Amount</label>
+                            <input type="number" class="form-control" id="edit-order-total-amount" name="edit-order-total-amount" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close" id="close-edit-order" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="submit-edit-order">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for displaying order items -->
+    <div class="modal fade" id="viewOrderItemsModal" tabindex="-1" role="dialog" aria-labelledby="viewOrderItemsModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="viewOrderItemsModalLabel">Order Items</h5>
+                </div>
+                <div class="modal-body">
+                    <!-- Items will be loaded here dynamically -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/vendor/jquery/jquery.min.js"></script>
+    <script src="assets/vendor/datatables/datatables.min.js"></script>
+    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/get-set-del.js"></script>
+    <script src="js/check-cookie.js"></script>
+    <script src="js/get-revenue.js"></script>
+    <script src="js/customers-select.js"></script>
+    <script src="js/order-items-add.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/orders.js"></script>
+</body>
+</html>

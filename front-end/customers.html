@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laundry Inventory Management - Customers</title>
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/vendor/datatables/datatables.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Side Navigation -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3 class="site-name">SoapStack</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li class="active"><a href="customers.html">Customers</a></li>
+                <li><a href="inventory.html">Inventory</a></li>
+                <li><a href="orders.html">Orders</a></li>
+                <li><a href="items.html">Items</a></li>
+                <li><a href="user.html">Users</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content" id="main-content">
+            <div class="navbar">
+                <button class="collapse-btn" id="collapse-btn">&#9776;</button>
+                <div class="user-profile">
+                    <button class="profile-btn" id="profile-btn">User <span>&#9662;</span></button>
+                    <div class="profile-dropdown" id="profile-dropdown">
+                        <ul>
+                            <li><a href="#" id="logout-btn">Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customers Table Container -->
+            <div class="customers-table-container">
+                <div class="customers-management-header">
+                    <h2>CUSTOMERS MANAGEMENT</h2>
+                </div>
+                <div class="customers-table-container1">
+                    <button class="btn btn-primary" id="add-customer-btn">Add Customer</button>
+                    <table id="customers-table" class="display table table-striped table-bordered" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th>Customer ID</th>
+                                <th>Name</th>
+                                <th>Phone Number</th>
+                                <th>Address</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data will be populated dynamically using AJAX -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Customer Modal -->
+    <div class="modal fade" id="addCustomerModal" tabindex="-1" role="dialog" aria-labelledby="addCustomerModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addCustomerModalLabel">Add New Customer</h5>
+                </div>
+                <div class="modal-body">
+                    <form id="addCustomerForm">
+                        <div class="form-group">
+                            <label for="customer-name">Name</label>
+                            <input type="text" class="form-control" id="customer-name" name="customer-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customer-phone">Phone Number</label>
+                            <input type="text" class="form-control" id="customer-phone" name="customer-phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customer-address">Address</label>
+                            <textarea class="form-control" id="customer-address" name="customer-address" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="close-add-customer" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="submit-add-customer">Add Customer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Customer Modal -->
+    <div class="modal fade" id="editCustomerModal" tabindex="-1" role="dialog" aria-labelledby="editCustomerModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editCustomerModalLabel">Edit Customer</h5>
+                </div>
+                <div class="modal-body">
+                    <form id="editCustomerForm">
+                        <input type="hidden" id="edit-customer-id">
+                        <div class="form-group">
+                            <label for="edit-customer-name">Name</label>
+                            <input type="text" class="form-control" id="edit-customer-name" name="customer_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-customer-phone">Phone Number</label>
+                            <input type="text" class="form-control" id="edit-customer-phone" name="customer_phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-customer-address">Address</label>
+                            <textarea class="form-control" id="edit-customer-address" name="customer_address" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="close-edit-customer" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="submit-edit-customer">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/vendor/jquery/jquery.min.js"></script>
+    <script src="assets/vendor/datatables/datatables.min.js"></script>
+    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/get-set-del.js"></script>
+    <script src="js/check-cookie.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/customers.js"></script>
+</body>
+</html>

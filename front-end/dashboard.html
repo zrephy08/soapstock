@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laundry Inventory Management - Dashboard</title>
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/vendor/datatables/datatables.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Side Navigation -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3 class="site-name">SoapStack</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="active"><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="customers.html">Customers</a></li>
+                <li><a href="inventory.html">Inventory</a></li>
+                <li><a href="orders.html">Orders</a></li>
+                <li><a href="items.html">Items</a></li>
+                <li><a href="user.html">Users</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content" id="main-content">
+            <!-- Horizontal Navigation Bar -->
+            <div class="navbar">
+                <button class="collapse-btn" id="collapse-btn">&#9776;</button>
+                <div class="user-profile">
+                <button class="profile-btn" id="profile-btn">User <span>&#9662;</span></button>
+                    <div class="profile-dropdown" id="profile-dropdown">
+                        <ul>
+                            <li><a href="#" id="logout-btn">Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Revenue Display -->
+            <div class="dashboard-records">
+                <div class="number-cards-container">
+                    <div class="number-cards">
+                        <div class="number-card">
+                            <div class="header-back"></div>
+                            <h4>Total orders</h4>
+                            <p id="total-orders">0</p>
+                        </div>
+                        <div class="number-card">
+                            <div class="header-back"></div>
+                            <h4>Total customers</h4>
+                            <p id="total-customers">0</p>
+                        </div>
+                        <div class="number-card">
+                            <div class="header-back"></div>
+                            <h4>Total items</h4>
+                            <p id="total-items">0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Log Table Container -->
+            <div class="log-table-container">
+                <div class="log-management-header">
+                    <h2>ACTIVITY LOG</h2>
+                </div>
+                <div class="log-table-container1">
+                    <table id="log-table" class="display table table-striped table-bordered" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th>Log ID</th>
+                                <th>User ID</th>
+                                <th>Activity</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data will be populated dynamically using AJAX -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="assets/vendor/jquery/jquery.min.js"></script>
+    <script src="assets/vendor/datatables/datatables.min.js"></script>
+    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/get-set-del.js"></script>
+    <script src="js/check-cookie.js"></script>
+    <script src="js/get-revenue.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/get-records.js"></script>
+    <script src="js/activity-log.js"></script>
+</body>
+</html>

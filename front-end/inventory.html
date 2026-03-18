@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laundry Inventory Management - Inventory</title>
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/vendor/datatables/datatables.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Side Navigation -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3 class="site-name">SoapStack</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="customers.html">Customers</a></li>
+                <li class="active"><a href="inventory.html">Inventory</a></li>
+                <li><a href="orders.html">Orders</a></li>
+                <li><a href="items.html">Items</a></li>
+                <li><a href="user.html">Users</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content" id="main-content">
+            <div class="navbar">
+                <button class="collapse-btn" id="collapse-btn">&#9776;</button>
+                <div class="user-profile">
+                    <button class="profile-btn" id="profile-btn">User <span>&#9662;</span></button>
+                    <div class="profile-dropdown" id="profile-dropdown">
+                        <ul>
+                            <li><a href="#" id="logout-btn">Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inventory Table Container -->
+            <div class="inventory-table-container">
+                <div class="inventory-management-header">
+                    <h2>INVENTORY MANAGEMENT</h2>
+                </div>
+                <div class="inventory-table-container1">
+                    <button class="btn btn-primary" id="add-item-btn">Add Item</button>
+                    <table id="inventory-table" class="display table table-striped table-bordered" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th>Inventory ID</th>
+                                <th>Item Name</th>
+                                <th>Item Type</th>
+                                <th>Quantity</th>
+                                <th>Status</th>
+                                <th>Last Updated</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data will be populated dynamically using AJAX -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Item Modal -->
+    <div class="modal fade" id="addItemModal" tabindex="-1" role="dialog" aria-labelledby="addItemModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addItemModalLabel">Add New Item</h5>
+                </div>
+                <div class="modal-body">
+                    <form id="addItemForm">
+                        <div class="form-group">
+                            <label for="item-name">Item Name</label>
+                            <input type="text" class="form-control" id="item-name" name="item-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-type">Type</label>
+                            <select class="form-control" id="item-type" name="item-type" required>
+                                <option value="supply">Supply</option>
+                                <option value="equipment">Equipment</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-quantity">Quantity</label>
+                            <input type="number" class="form-control" id="item-quantity" name="item-quantity" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-status">Status</label>
+                            <select class="form-control" id="item-status" name="item-status" required>
+                                <option value="available">Available</option>
+                                <option value="in use">In Use</option>
+                                <option value="maintenance">Maintenance</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="close-add-item" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="submit-add-item">Add Item</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Item Modal -->
+    <div class="modal fade" id="editItemModal" tabindex="-1" role="dialog" aria-labelledby="editItemModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editItemModalLabel">Edit Item</h5>
+                </div>
+                <div class="modal-body">
+                    <form id="editItemForm">
+                        <input type="hidden" id="edit-item-id">
+                        <div class="form-group">
+                            <label for="edit-item-name">Item Name</label>
+                            <input type="text" class="form-control" id="edit-item-name" name="edit-item-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-item-type">Type</label>
+                            <select class="form-control" id="edit-item-type" name="edit-item-type" required>
+                                <option value="supply">Supply</option>
+                                <option value="equipment">Equipment</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-item-quantity">Quantity</label>
+                            <input type="number" class="form-control" id="edit-item-quantity" name="edit-item-quantity" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-item-status">Status</label>
+                            <select class="form-control" id="edit-item-status" name="edit-item-status" required>
+                                <option value="available">Available</option>
+                                <option value="in use">In Use</option>
+                                <option value="maintenance">Maintenance</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="close-edit-item" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="submit-edit-item">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/vendor/jquery/jquery.min.js"></script>
+    <script src="assets/vendor/datatables/datatables.min.js"></script>
+    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/get-set-del.js"></script>
+    <script src="js/check-cookie.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/inventory.js"></script>
+</body>
+</html>

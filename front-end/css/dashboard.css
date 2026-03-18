@@ -1,0 +1,477 @@
+/* ========================================================================== 
+  Global styles
+   ========================================================================== */
+   * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+.dashboard {
+    display: flex;
+    height: 100vh;
+    position: relative;
+}
+
+
+/* Sidebar */
+.sidebar {
+    background-color: #194eac;
+    color: #fff;
+    width: 250px;
+    transition: width 0.3s ease, opacity 0.3s ease; 
+    overflow: hidden;
+}
+
+.sidebar.collapsed {
+    width: 0;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Sidebar Header */
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid #ffffff;
+}
+
+.site-name{
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0px;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar-menu li {
+    padding: 15px 20px;
+    transition: background-color 0.3s ease; 
+}
+
+.sidebar-menu li a {
+    text-decoration: none;
+    font-size: 16px; 
+    color: #fff;
+    display: block;
+}
+
+.sidebar-menu li:hover {
+    background-color: #133E87;
+}
+
+.sidebar-menu .active{
+    background-color: #133E87;
+}
+
+/* Main Content */
+.main-content {
+    flex-grow: 1; 
+    overflow: auto;
+    transition: margin-left 0.3s ease;
+    background-color: #c9c9c9;
+    position: relative;
+}
+
+/* Horizontal Navigation Bar */
+.navbar {
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px;
+    align-items: center;
+    position: relative;
+}
+
+/* Collapse Button */
+.collapse-btn {
+    background-color: #194eac;
+    color: #fff;
+    border: none;
+    font-size: 18px;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: left 0.3s ease, background-color 0.3s ease;
+}
+
+.collapse-btn.collapsed {
+    left: 20px;
+}
+
+.collapse-btn:hover {
+    background-color: #133E87;
+}
+
+/* User Profile Dropdown */
+.user-profile {
+    position: relative;
+}
+
+.profile-btn {
+    background-color: #194eac;
+    color: #fff;
+    border: none;
+    font-size: 18px;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease; 
+}
+
+.profile-btn:hover {
+    background-color: #133E87;
+}
+
+.profile-dropdown {
+    display: none;
+    position: absolute;
+    top: 40px;
+    right: 0;
+    background-color: #fff;
+    color: #000;
+    border-radius: 5px;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+    min-width: 160px;
+    transition: opacity 0.3s ease, visibility 0s ease 0.3s; 
+    opacity: 0;
+    visibility: hidden;
+}
+
+.profile-dropdown.show {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease; 
+}
+
+.profile-dropdown ul {
+    list-style: none;
+    padding: 0px;
+    width: 100%;
+    margin: 0px;
+    text-align: left;
+}
+
+.profile-dropdown ul li {
+    padding: 10px;
+    transition: background-color 0.3s ease; 
+}
+
+.profile-dropdown ul li a {
+    text-decoration: none;
+    color: #000;
+    display: block;
+}
+
+.profile-dropdown ul li:hover {
+    background-color: #f1f1f1;
+}
+
+.profile-btn:focus + .profile-dropdown,
+.profile-dropdown:hover {
+    display: block;
+}
+
+.modal-header{
+    background-color: #194eac;
+    color: #fff;
+}
+
+.dashboard-records {
+    margin: 40px;
+    margin-bottom: 0px;
+    border-radius: 10px;
+}
+
+.number-cards {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.number-card {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 30%;
+}
+
+.number-card h4 {
+    margin: 0px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.number-card p {
+    font-size: 30px;
+    margin: 0px;
+    font-weight: bolder;
+}
+
+.log-management-header{
+    background-color: #194eac; 
+    color: white; 
+    padding: 15px; 
+    border-radius: 5px 5px 0 0; 
+    text-align: left; 
+}
+
+.log-management-header h2{
+    margin: 0px;
+    padding: 7px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.log-table-container{
+    margin: 40px auto;
+    margin-left: 40px;
+    margin-right: 40px;
+    margin-bottom: 150px;
+    padding: 0px; 
+    background-color: #f8f9fa; 
+    border-radius: 10px; 
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); 
+}
+
+.log-table-container1{
+    padding: 20px;
+}
+
+/* ========================================================================== 
+  USER MANAGEMENT STYLES
+   ========================================================================== */
+
+.user-management-header {
+    background-color: #194eac; 
+    color: white; 
+    padding: 15px; 
+    border-radius: 5px 5px 0 0; 
+    text-align: left; 
+}
+
+.user-management-header h2{
+    margin: 0px;
+    padding: 7px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* User Table Container */
+.user-table-container {
+    margin: 40px auto;
+    margin-left: 40px;
+    margin-right: 40px;
+    margin-bottom: 150px;
+    padding: 0px; 
+    background-color: #f8f9fa; 
+    border-radius: 10px; 
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); 
+}
+
+.user-table-container1 {
+    padding: 20px;
+}
+
+/* ========================================================================== 
+   ITEMS MANAGEMENT STYLES
+   ========================================================================== */
+
+.items-management-header {
+    background-color: #194eac; 
+    color: white; 
+    padding: 15px; 
+    border-radius: 5px 5px 0 0; 
+    text-align: left; 
+}
+
+.items-management-header h2{
+    margin: 0px;
+    padding: 7px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.items-table-container{
+    margin: 40px auto;
+    margin-left: 40px;
+    margin-right: 40px;
+    margin-bottom: 150px;
+    padding: 0px; 
+    background-color: #f8f9fa; 
+    border-radius: 10px; 
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); 
+}
+
+.items-table-container1{
+    padding: 20px;
+}
+
+/* ========================================================================== 
+   CUSTOMERS MANAGEMENTS STYLES
+   ========================================================================== */
+
+.customers-management-header{
+    background-color: #194eac; 
+    color: white; 
+    padding: 15px; 
+    border-radius: 5px 5px 0 0; 
+    text-align: left; 
+}
+
+.customers-management-header h2{
+    margin: 0px;
+    padding: 7px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.customers-table-container{
+    margin: 40px auto;
+    margin-left: 40px;
+    margin-right: 40px;
+    margin-bottom: 150px;
+    padding: 0px; 
+    background-color: #f8f9fa; 
+    border-radius: 10px; 
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); 
+}
+
+.customers-table-container1{
+    padding: 20px;
+}
+
+/* ========================================================================== 
+   ORDERS MANAGEMENTS STYLES
+   ========================================================================== */
+
+.orders-management-header{
+    background-color: #194eac; 
+    color: white; 
+    padding: 15px; 
+    border-radius: 5px 5px 0 0; 
+    text-align: left; 
+}
+
+.orders-management-header h2{
+    margin: 0px;
+    padding: 7px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.orders-table-container{
+    margin: 40px auto;
+    margin-left: 40px;
+    margin-right: 40px;
+    margin-bottom: 150px;
+    padding: 0px; 
+    background-color: #f8f9fa; 
+    border-radius: 10px; 
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); 
+}
+
+.orders-table-container1{
+    padding: 20px;
+}
+
+.custom-modal-width {
+    max-width: 55%; 
+}
+
+.dashboard-revenue {
+    margin: 40px;
+    margin-bottom: 0px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+}
+
+.dashboard-revenue-header{
+    background-color: #194eac; 
+    color: white; 
+    padding: 15px; 
+    border-radius: 5px 5px 0 0; 
+    text-align: left; 
+}
+
+.dashboard-revenue-header h3{
+    margin: 0px;
+    padding: 7px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.revenue-cards-container{
+    padding: 20px;
+}
+
+.revenue-cards {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.revenue-card {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 30%;
+    text-align: center;
+}
+
+.revenue-card h4 {
+    margin-bottom: 10px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.revenue-card p {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2ecc71; 
+}
+
+/* ========================================================================== 
+   INVENTORY MANAGEMENTS STYLES
+   ========================================================================== */
+
+
+.inventory-management-header{
+    background-color: #194eac; 
+    color: white; 
+    padding: 15px; 
+    border-radius: 5px 5px 0 0; 
+    text-align: left; 
+}
+
+.inventory-management-header h2{
+    margin: 0px;
+    padding: 7px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.inventory-table-container{
+    margin: 40px auto;
+    margin-left: 40px;
+    margin-right: 40px;
+    margin-bottom: 150px;
+    padding: 0px; 
+    background-color: #f8f9fa; 
+    border-radius: 10px; 
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); 
+}
+
+.inventory-table-container1{
+    padding: 20px;
+}
